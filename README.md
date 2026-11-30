@@ -9,6 +9,8 @@ Amapola Garcia
 
 This EDS 222 project explores how winter ENSO conditions are associated with reported tornado counts from March through May in texas, Oklahoma, and Kansas. The analysis pairs monthly tornado counts with the Oceanic Niño Index (ONI) for each year.
 
+https://amapolaa.github.io/enso-spring-tornadoes/reports/blog_draft.html
+
 ## File Structure
 ```text
 enso-spring-tornadoes/

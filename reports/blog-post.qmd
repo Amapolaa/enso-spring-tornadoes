@@ -1,6 +1,6 @@
 ---
-title: "Blog Post draft"
-author: "Amapola"
+title: "From Pacific Winters to Spring Tornadoes"
+author: "Amapola Garcia"
 date: last-modified
 format:
   html:
@@ -8,14 +8,81 @@ format:
     code-fold: true
 ---
 
-# Introdiction
+# Introduction
 
-Can winter conditions in the tropical Pacific inform spring tornado activity in Texas, Oklahoma, and Kansas?
+*Can winter conditions in the tropical Pacific provide insight into spring tornado activity in Texas, Oklahoma, and Kansas?*
 
-Previous research has examined the relationship between the El Niño–Southern Oscillation (ENSO) and tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). In this study, I intend to investigate this relationship specifically in Texas, Oklahoma, and Kansas. Studying historical patterns may give emergency managers and local agencies useful context for determining the optimal timing for spring preparedness communications.
+El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Previous research has examined how ENSO relates to tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). I examined how winter ENSO conditions relate to monthly tornado counts from March through May in Texas, Oklahoma, and Kansas. These historical patterns could give emergency managers and local agencies more context for spring tornado preparedness.
 
-What is the association between winter ENSO conditions and monthly tornado counts from March through May in Texas, Oklahoma, and Kansas?
+## What I measured
 
-Understanding how winter ENSO conditions relate to spring tornado counts could provide historical context for seasonal preparedness in Texas, Oklahoma, and Kansas. Emergency managers and local agencies could use that context when deciding whether to update preparedness materials or share reminders before tornado season. My analysis looks at patterns in monthly tornado reports, so it cannot tell us when or where an individual tornado will occur.
+I used NOAA’s Storm Prediction Center records to count reported tornadoes in Texas, Oklahoma, and Kansas for March, April, and May from 1950 through 2025. The combined dataset contains 684 observations, with each observation representing a state in a specific month and year. I included months with zero reports so the analysis shows quieter months as well as active ones.
 
-My interest in tornadoes led me to examine how tropical Pacific conditions may influence tornado activity in the United States. NOAA's article on ENSO clarified that El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Lepore et al. (2017) used ENSO conditions to estimate the likelihood of varying tornado and hail activity in the U.S. from March through May. This study builds on that work by focusing on how winter ENSO conditions relate to monthly tornado counts in Texas, Oklahoma, and Kansas during the same spring months.
+I paired each spring tornado count to the (ONI) value fro the row labeled Janurary of the same year. The ONI indicates how much warmer or cooler the ocean surface was in a region of the tropical Pacific, averaged over three months. All three states and spring months in a given year share the same ONI value.
+
+## A first look at the data
+
+```{r}
+library(tidyverse)
+theme_set(theme_bw())
+set.seed(222)
+
+#for visuals
+library(ggplot2)
+```
+
+The median was 9 reported tornadoes per state per spring month, and the mean was 16.38. Some counts were much higher, including 129 reports in Kansas in May 2008. I plotted the monthly counts against ONI to see whether they tended to rise or fall as ONI increased.
+
+ ```{r}
+ #| Fig-cap: "Each point pairs one state's monthly spring tornado count with that years ONI."
+
+ # Each state will have its own panel  and color to showcase the months
+ ggplot(sp_labels, aes(x= ONI, y= tornado_count,color = factor(spring_months))) +
+    geom_point(alpha = 0.55) +
+    facet_wrap(~ st) +
+    labs(
+        title = "Spring Tornado Counts and ONI",
+        subtitle = "March-May, 1950 -2025",
+        x = "Oceanic Niño Index (ONI)",
+        y = "Reported tornadoes per state per month",
+        color = "Month"
+    ) +
+    theme_minimal()
+
+ ```
+
+I didn't see a clear, consistent increase or decrease in tornado count as the ONI increased. Since many of the highest counts occured in May, I used a bloxplot to see whether May also had a higher typical counts.
+
+```{r}
+#| fig-Cap: "Spring tornado counts by state and month"
+#| fig-width: 8
+ggplot(sp_labels, aes(x = spring_months, y = tornado_count, fill = spring_months)) +
+    geom_boxplot() +
+    facet_wrap(~ st)+
+    labs(
+    title = "Reported tornado counts by spring month",
+    x = "Spring months",
+    y = "Reported tornadoes per state per month",
+    ) +
+    theme_minimal()  
+```
+
+In all three states, the median number of reported tornadoes were the lowest in the month of March and the highest in the month of May. This pattern is one reason i account for spring months when estimating the association between ONI and tornado counts.
+
+```{mermaid}
+flowchart TD
+    ENSO(("Winter ENSO")) --> Count(("Monthly tornado reports"))
+    ENSO --> Mexico(("Mexico temperature")) --> Count
+    ENSO --> Canada(("Canada temperature")) --> Count
+    ENSO --> Humidity(("Local humidity")) --> Count
+    Month(("Spring month")) --> Count
+    State(("State")) --> Count
+
+```
+
+My DAG shows several ways winter ENSO might be linked to spring tornado activity. I use the Oceanic Niño Index (ONI) to measure winter ENSO conditions with reported tornado counts while accounting for month and state. Temperature in Mexico and Canada and local humidity are possible pathways that I did not measure or test separately.
+
+## What I expected to find
+
+
+## Statistical model
