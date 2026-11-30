@@ -3,10 +3,9 @@ EDS222 Final Project
 
 ## Author
 Amapola Garcia
+---
 
-
-
-![SUPER CELL](https://www.climate.gov/sites/default/files/styles/full_width_620_original_image/public/2021-07/ENSO_tornadoes_TornadicSunset_20210621_large.jpg?itok=m71aDfkB)
+![TYPICAL FORMATION OF A POSSIBLE DEVELOPING TORNADO](https://i0.wp.com/www.bocaratontribune.com/wp-content/uploads/2026/11/fb809ad5-322a-4f36-8154-47cf706da57d.webp?w=1024&ssl=1)
 
 # Purpose of this Repository
 
