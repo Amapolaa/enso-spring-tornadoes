@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Amapola">
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="author" content="Amapola Garcia">
+<meta name="dcterms.date" content="2026-11-30">
 
-<title>Blog Post draft</title>
+<title>From Pacific Winters to Spring Tornadoes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -42,7 +77,39 @@ ul.task-list li input[type="checkbox"] {
 <script src="blog_draft_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="blog_draft_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="blog_draft_files/libs/bootstrap/bootstrap-9dd7721550c253e6efb7c8fb0926b766.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="blog_draft_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="blog_draft_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="blog_draft_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -54,7 +121,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introdiction" id="toc-introdiction" class="nav-link active" data-scroll-target="#introdiction">Introdiction</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#what-i-measured" id="toc-what-i-measured" class="nav-link" data-scroll-target="#what-i-measured">What I measured</a></li>
+  <li><a href="#a-first-look-at-the-data" id="toc-a-first-look-at-the-data" class="nav-link" data-scroll-target="#a-first-look-at-the-data">A first look at the data</a></li>
+  <li><a href="#dag-diagram" id="toc-dag-diagram" class="nav-link" data-scroll-target="#dag-diagram">DAG Diagram</a></li>
+  <li><a href="#what-i-expected-to-find" id="toc-what-i-expected-to-find" class="nav-link" data-scroll-target="#what-i-expected-to-find">What I expected to find</a></li>
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical model</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#limitations-and-takeaway" id="toc-limitations-and-takeaway" class="nav-link" data-scroll-target="#limitations-and-takeaway">Limitations and takeaway</a></li>
+  <li><a href="#questions-for-feedback" id="toc-questions-for-feedback" class="nav-link" data-scroll-target="#questions-for-feedback">Questions for feedback</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References:</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -62,7 +140,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Blog Post draft</h1>
+<h1 class="title">From Pacific Winters to Spring Tornadoes</h1>
 </div>
 
 
@@ -72,14 +150,14 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Amapola </p>
+             <p>Amapola Garcia </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -91,13 +169,204 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="introdiction" class="level1">
-<h1>Introdiction</h1>
-<p>Can winter conditions in the tropical Pacific inform spring tornado activity in Texas, Oklahoma, and Kansas?</p>
-<p>Previous research has examined the relationship between the El Niño–Southern Oscillation (ENSO) and tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). In this study, I intend to investigate this relationship specifically in Texas, Oklahoma, and Kansas. Studying historical patterns may give emergency managers and local agencies useful context for determining the optimal timing for spring preparedness communications.</p>
-<p>What is the association between winter ENSO conditions and monthly tornado counts from March through May in Texas, Oklahoma, and Kansas?</p>
-<p>Understanding how winter ENSO conditions relate to spring tornado counts could provide historical context for seasonal preparedness in Texas, Oklahoma, and Kansas. Emergency managers and local agencies could use that context when deciding whether to update preparedness materials or share reminders before tornado season. My analysis looks at patterns in monthly tornado reports, so it cannot tell us when or where an individual tornado will occur.</p>
-<p>My interest in tornadoes led me to examine how tropical Pacific conditions may influence tornado activity in the United States. NOAA’s article on ENSO clarified that El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Lepore et al.&nbsp;(2017) used ENSO conditions to estimate the likelihood of varying tornado and hail activity in the U.S. from March through May. This study builds on that work by focusing on how winter ENSO conditions relate to monthly tornado counts in Texas, Oklahoma, and Kansas during the same spring months.</p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p><em>Can winter conditions in the tropical Pacific provide insight into spring tornado activity in Texas, Oklahoma, and Kansas?</em></p>
+<p>El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Previous research has examined how ENSO relates to tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). I examined how winter ENSO conditions relate to monthly tornado counts from March through May in Texas, Oklahoma, and Kansas. These historical patterns could give emergency managers and local agencies more context for spring tornado preparedness.</p>
+<section id="what-i-measured" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-measured">What I measured</h2>
+<p>I used NOAA’s Storm Prediction Center records to count reported tornadoes in Texas, Oklahoma, and Kansas for March, April, and May from 1950 through 2025. The combined dataset contains 684 observations, with each observation representing a state in a specific month and year. I included months with zero reports so the analysis shows quieter months as well as active ones.</p>
+<p>I paired each spring tornado count to the (ONI) value fro the row labeled Janurary of the same year. The ONI indicates how much warmer or cooler the ocean surface was in a region of the tropical Pacific, averaged over three months. All three states and spring months in a given year share the same ONI value.</p>
+</section>
+<section id="a-first-look-at-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-look-at-the-data">A first look at the data</h2>
+<p>The median was 9 reported tornadoes per state per spring month, and the mean was 16.38. Some counts were much higher, including 129 reports in Kansas in May 2008. I plotted the monthly counts against ONI to see whether they tended to rise or fall as ONI increased.</p>
+<p>::: {.cell Fig-cap=‘Each point pairs one state's monthly spring tornado count with that years ONI.’}</p>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Each state will have its own panel  and color to showcase the months</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sp_labels, <span class="fu">aes</span>(<span class="at">x=</span> ONI, <span class="at">y=</span> tornado_count,<span class="at">color =</span> <span class="fu">factor</span>(spring_months))) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">facet_wrap</span>(<span class="sc">~</span> st) <span class="sc">+</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Spring Tornado Counts and ONI"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"March-May, 1950 -2025"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Oceanic Niño Index (ONI)"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Reported tornadoes per state per month"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Month"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>   ) <span class="sc">+</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<p>::: {.cell-output-display} <img src="blog_draft_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid" width="672"> ::: :::</p>
+<p>I didn’t see a clear, consistent increase or decrease in tornado count as the ONI increased. Since many of the highest counts occured in May, I used a bloxplot to see whether May also had a higher typical counts.</p>
+<div class="cell" data-fig-cap="Spring tornado counts by state and month">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sp_labels, <span class="fu">aes</span>(<span class="at">x =</span> spring_months, <span class="at">y =</span> tornado_count, <span class="at">fill =</span> spring_months)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> st)<span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Reported tornado counts by spring month"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Spring months"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reported tornadoes per state per month"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog_draft_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In all three states, the median number of reported tornadoes were the lowest in the month of March and the highest in the month of May. This pattern is one reason i account for spring months when estimating the association between ONI and tornado counts.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#group ONI into ranges for the heat map</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>heatmap_data <span class="ot">&lt;-</span> sp_labels <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">oni_range =</span> <span class="fu">cut</span>(ONI,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="cn">Inf</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(st, spring_months, oni_range) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">highest_count =</span> <span class="fu">max</span>(tornado_count), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(heatmap_data, <span class="fu">aes</span>(<span class="at">x =</span> oni_range, <span class="at">y =</span> st, <span class="at">fill =</span> highest_count)) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> highest_count)) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> spring_months) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"lightblue"</span>, <span class="at">high =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Highest spring tornado counts by ONI range"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"(ONI) range(°C)"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"State"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"Highest count"</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="blog_draft_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Each tile shows the highest observed monthly tornado count for that state, spring month, and ONI range.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="dag-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="dag-diagram">DAG Diagram</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    ENSO(("Winter ENSO")) --&gt; Count(("Monthly tornado reports"))
+    ENSO --&gt; Mexico(("Mexico temperature")) --&gt; Count
+    ENSO --&gt; Canada(("Canada temperature")) --&gt; Count
+    ENSO --&gt; Humidity(("Local humidity")) --&gt; Count
+    Month(("Spring month")) --&gt; Count
+    State(("State")) --&gt; Count
+
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>My DAG shows several ways winter ENSO might be linked to spring tornado activity. I use the Oceanic Niño Index (ONI) to measure winter ENSO conditions with reported tornado counts while accounting for month and state. Temperature in Mexico and Canada and local humidity are possible pathways that I did not measure or test separately.</p>
+</section>
+<section id="what-i-expected-to-find" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-expected-to-find">What I expected to find</h2>
+<p>From my analysis, I expected a higher winter ONI values to be associated with fewer reported spring tornadoes from March through May. I tested for an association in either direction while accounting for state and month.</p>
+<ul>
+<li><span class="math inline">\((H_0)\)</span>(null): After accounting for state and month, the expected monthly tornado count <em>does not</em> change as winter ONI increases.</li>
+<li><span class="math inline">\((H_A)\)</span>(alternative): After accounting for state and month, the expected monthly tornado count change as winter ONI increases.</li>
+</ul>
+</section>
+<section id="statistical-model" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-model">Statistical model</h2>
+<p>I used a negative binomial regression to estimate how expected monthly number of reported tornado counts change with ONI. Tornado counts are whole numbers and can include zeros. A negative binomonal model allows the count to vary more than a Poisson model allows. I’ll be including state and spring month because typical counts differ across places and across March, April, and May.</p>
+<p><span class="math display">\[
+\begin{gathered}
+Y \mid  \sim \operatorname{NegBin}(\mu, \theta) \\
+\log(\mu) = \beta_0 + \beta_1\,\text{ONI}
++ \text{state effect} + \text{month effect}
+\end{gathered}
+\]</span> Here,</p>
+<p><span class="math inline">\(Y\)</span> is the obserbed monthly tornado count</p>
+<p><span class="math inline">\(\mu\)</span> is the expected count</p>
+<p><span class="math inline">\(\theta\)</span> controls the association between ONI and the expected count for the same state and spring month</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tornado_model <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    tornado_count <span class="sc">~</span> ONI <span class="sc">+</span> st <span class="sc">+</span> spring_months,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> sp_labels</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the estimate, standard error, and p-value for ONI</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(tornado_model))[<span class="st">"ONI"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Estimate Std. Error    z value   Pr(&gt;|z|) 
+0.03140754 0.03747851 0.83801446 0.40202258 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">summary</span>(tornado_model))[<span class="st">"ONI"</span>, ]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>estimate <span class="ot">&lt;-</span> oni[[<span class="st">"Estimate"</span>]]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> oni[[<span class="st">"Std. Error"</span>]]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="fu">c</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">percent_change =</span> estimate, <span class="co">#3.190596 -&gt; 3.2</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">lower_95 =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="co">#-4.117850 -&gt; -4.1</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">upper_95 =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se <span class="co">#11.056114 -&gt; 11.1</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>percent_change       lower_95       upper_95 
+      3.190596      -4.117850      11.056114 </code></pre>
+</div>
+</div>
+<p>After accounting for state and spring month, a 1 °C higher ONI was linked to an estimated 3.2% increase in expected monthly reported tornado counts. The 95% confidence interval ranged from a 4.1% decrease to an 11.1% increase, and the two-sided p-value was 0.402.</p>
+<p>Although I expected higher ONI values to be linked to fewer reported tornadoes, the estimate showed the opposite. However, the confidence interval includes both a decrease and an increase. The data did not provide clear evidence of a link between ONI and monthly spring tornado counts.</p>
+</section>
+<section id="limitations-and-takeaway" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-takeaway">Limitations and takeaway</h2>
+<p>My analysis uses reported tornado counts. Changes in how tornadoes were detected and reported from 1950 to 2025 may affect year-to-year comparisons (Nouri et al., 2021). The confidence interval and p-value are also preliminary because the model treats the observations as independent. The nine observations from each year share the same ONI value and may be related, which could make the uncertainty larger than my model suggests.</p>
+<p>After accounting for state and spring month, I found no clear evidence of a link between ONI and monthly reported tornado counts in Texas, Oklahoma, and Kansas. The estimated association was small, and the confidence interval allowed for both a decrease and an increase in counts.</p>
+</section>
+<section id="questions-for-feedback" class="level2">
+<h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for feedback</h2>
+<ul>
+<li>Feedback on my graphs</li>
+<li>feedback on my statistical model</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References:</h2>
+<ul>
+<li><p>Allen, J., Tippett, M. &amp; Sobel, A. Influence of the El Niño/Southern Oscillation on tornado and hail frequency in the United States. Nature Geosci 8, 278–283 (2015). Lepore, C., Tippett, M. K., &amp; Allen, J. T. (2017). ENSO-based probabilistic forecasts of March-May US tornado and hail activity. Geophysical Research Letters, 44(17). https://doi.org/10.1002/2017GL074781</p></li>
+<li><p>Becker, E. (2014, May 5). What is the El Niño–Southern Oscillation (ENSO) in a nutshell? Climate.gov. https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell* Optional background</p></li>
+<li><p>Cook, A. R., &amp; Schaefer, J. T. (2008). The Relation of El Niño–Southern Oscillation (ENSO) to Winter Tornado Outbreaks. Monthly Weather Review, 136(8), 3121-3137. https://doi.org/10.1175/2007MWR2171.1</p></li>
+<li><p>Lee, S.-K., P. N. DiNezio, E.-S. Chung, S.-W. Yeh, A. T. Wittenberg, and C. Wang (2014), Spring persistence, transition, and resurgence of El Niño, Geophys. Res. Lett., 41, 8578–8585, doi:10.1002/2014GL062484.</p></li>
+<li><p>Lepore, C., Tippett, M. K., &amp; Allen, J. T. (2017). ENSO-based probabilistic forecasts of March-May US tornado and hail activity. Geophysical Research Letters, 44(17). https://doi.org/10.1002/2017GL074781</p></li>
+<li><p>Nouri, N., Devineni, N., Were, V. et al.&nbsp;Explaining the trends and variability in the United States tornado records using climate teleconnections and shifts in observational practices. Sci Rep 11, 1741 (2021). https://doi.org/10.1038/s41598-021-81143-5</p></li>
+</ul>
+</section>
 </section>
 
 </main>

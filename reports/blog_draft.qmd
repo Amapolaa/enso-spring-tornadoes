@@ -23,18 +23,66 @@ I paired each spring tornado count to the (ONI) value fro the row labeled Janura
 ## A first look at the data
 
 ```{r}
-library(tidyverse)
-theme_set(theme_bw())
-set.seed(222)
+#| label: prepare-data
+#| include: false
 
-#for visuals
-library(ggplot2)
+library(tidyverse)
+library(lubridate)
+library(MASS)
+
+# Read the same two datasets used in the EDA
+spc_data <- read.csv(
+  "https://www.spc.noaa.gov/wcm/data/1950-2025_all_tornadoes.csv",
+  colClasses = c(om = "character")
+)
+
+oni_data <- read.csv(
+  "https://psl.noaa.gov/data/correlation/oni.csv",
+  na.strings = c("", "NA", "-99.9", "-9999", "-9999.000")
+)
+names(oni_data) <- c("Date", "ONI")
+
+# Keep the January-labeled ONI value for each year
+oni_winter <- oni_data |>
+  mutate(Date = ymd(Date), yr = year(Date)) |>
+  filter(month(Date) == 1, yr %in% 1950:2025) |>
+  dplyr::select(yr, ONI)
+
+# Count each tornado once per state and month
+spc_monthly <- spc_data |>
+  filter(
+    yr %in% 1950:2025,
+    mo %in% 3:5,
+    st %in% c("TX", "OK", "KS"),
+    sg != -9
+  ) |>
+  distinct(yr, mo, st, om) |>
+  count(yr, mo, st, name = "tornado_count")
+
+# Include spring months with zero reports and match ONI by year
+joined_data <- expand_grid(
+  yr = 1950:2025,
+  mo = 3:5,
+  st = c("TX", "OK", "KS")
+) |>
+  left_join(spc_monthly, by = c("yr", "mo", "st")) |>
+  mutate(tornado_count = replace_na(tornado_count, 0L)) |>
+  left_join(oni_winter, by = "yr")
+
+# Create the table both plots use
+sp_labels <- joined_data |>
+  mutate(spring_months = factor(
+    mo,
+    levels = 3:5,
+    labels = c("March", "April", "May")
+  ))
 ```
 
 The median was 9 reported tornadoes per state per spring month, and the mean was 16.38. Some counts were much higher, including 129 reports in Kansas in May 2008. I plotted the monthly counts against ONI to see whether they tended to rise or fall as ONI increased.
 
  ```{r}
  #| Fig-cap: "Each point pairs one state's monthly spring tornado count with that years ONI."
+ #|
 
  # Each state will have its own panel  and color to showcase the months
  ggplot(sp_labels, aes(x= ONI, y= tornado_count,color = factor(spring_months))) +
@@ -69,6 +117,33 @@ ggplot(sp_labels, aes(x = spring_months, y = tornado_count, fill = spring_months
 
 In all three states, the median number of reported tornadoes were the lowest in the month of March and the highest in the month of May. This pattern is one reason i account for spring months when estimating the association between ONI and tornado counts.
 
+
+```{r}
+#| fig-cap: "Each tile shows the highest observed monthly tornado count for that state, spring month, and ONI range."
+#| 
+#group ONI into ranges for the heat map
+heatmap_data <- sp_labels |>
+  mutate(oni_range = cut(ONI,
+  breaks = c(-Inf, -1, 0, 1, Inf))) |>
+  group_by(st, spring_months, oni_range) |>
+  summarize(highest_count = max(tornado_count), .groups = "drop")
+
+ggplot(heatmap_data, aes(x = oni_range, y = st, fill = highest_count)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = highest_count)) +
+  facet_wrap(~ spring_months) +
+  scale_fill_gradient(low = "lightblue", high = "steelblue") +
+  labs(
+        title = "Highest spring tornado counts by ONI range",
+        x = "(ONI) range(°C)",
+        y = "State",
+        fill = "Highest count"
+    ) +
+        theme_minimal()
+
+```
+
+## DAG Diagram
 ```{mermaid}
 flowchart TD
     ENSO(("Winter ENSO")) --> Count(("Monthly tornado reports"))
@@ -86,24 +161,82 @@ My DAG shows several ways winter ENSO might be linked to spring tornado activity
 
 From my analysis, I expected a higher winter ONI values to be associated with fewer reported spring tornadoes from March through May. I tested for an association in either direction while accounting for state and month.
 
-* \(H_0\) (null): After accounting for state and month, the expected monthly tornado count *does not* change as winter ONI increases.
-* \(H_A\) (alternative): After accounting for state and month, the expected monthly tornado count change as winter ONI increases.
+* $(H_0)$(null): After accounting for state and month, the expected monthly tornado count *does not* change as winter ONI increases.
+* $(H_A)$(alternative): After accounting for state and month, the expected monthly tornado count change as winter ONI increases.
 
 ## Statistical model
 
-I plan to fit a negative binomial regression to estimate how expected monthly tornado counts change with ONI. The outcome is a count that can include zeros, and this model allows counts to vary more than a Poisson model allows. I’ll include state and month to account for differences in typical counts. I’ll also include a random intercept for year so observations from the same year can share a higher or lower baseline count.
+I used a negative binomial regression to estimate how expected monthly number of reported tornado counts change with ONI. Tornado counts are whole numbers and can include zeros. A negative binomonal model allows the count to vary more than a Poisson model allows. I’ll be including state and spring month because typical counts differ across places and across March, April, and May.
 
-\[ \log(\mu_{s,m,y}) = \beta_0 + \beta_1 \mathrm{ONI}_y + \alpha_s + \gamma_m + b_y \]
+$$
+\begin{gathered}
+Y \mid  \sim \operatorname{NegBin}(\mu, \theta) \\
+\log(\mu) = \beta_0 + \beta_1\,\text{ONI}
++ \text{state effect} + \text{month effect}
+\end{gathered}
+$$
+Here, 
 
+$Y$ is the obserbed monthly tornado count
+
+ $\mu$ is the expected count
+
+$\theta$ controls the association between ONI and the expected count for the same state and spring month
+
+```{r}
+#| label: fit-tornado model
+#| 
+
+tornado_model <- MASS::glm.nb(
+    tornado_count ~ ONI + st + spring_months,
+    data = sp_labels
+)
+```
 
 ## Results
 
+```{r}
+# Show the estimate, standard error, and p-value for ONI
+coef(summary(tornado_model))["ONI", ]
+```
 
+```{r}
+oni <- coef(summary(tornado_model))["ONI", ]
+estimate <- oni[["Estimate"]]
+se <- oni[["Std. Error"]]
+
+100 * (exp(c(
+  percent_change = estimate, #3.190596 -> 3.2
+  lower_95 = estimate - 1.96 * se, #-4.117850 -> -4.1
+  upper_95 = estimate + 1.96 * se #11.056114 -> 11.1
+)) - 1)
+```
+
+After accounting for state and spring month, a 1 °C higher ONI was linked to an estimated 3.2% increase in expected monthly reported tornado counts. The 95% confidence interval ranged from a 4.1% decrease to an 11.1% increase, and the two-sided p-value was 0.402.
+
+Although I expected higher ONI values to be linked to fewer reported tornadoes, the estimate showed the opposite. However, the confidence interval includes both a decrease and an increase. The data did not provide clear evidence of a link between ONI and monthly spring tornado counts.
 
 ## Limitations and takeaway
 
+My analysis uses reported tornado counts. Changes in how tornadoes were detected and reported from 1950 to 2025 may affect year-to-year comparisons (Nouri et al., 2021). The confidence interval and p-value are also preliminary because the model treats the observations as independent. The nine observations from each year share the same ONI value and may be related, which could make the uncertainty larger than my model suggests.
 
+After accounting for state and spring month, I found no clear evidence of a link between ONI and monthly reported tornado counts in Texas, Oklahoma, and Kansas. The estimated association was small, and the confidence interval allowed for both a decrease and an increase in counts.
 
 ## Questions for feedback
+* Feedback on my graphs
+* feedback on my statistical model
 
-## References
+## References:
+* Allen, J., Tippett, M. & Sobel, A. Influence of the El Niño/Southern Oscillation on tornado and hail frequency in the United States. Nature Geosci 8, 278–283 (2015).
+Lepore, C., Tippett, M. K., & Allen, J. T. (2017). ENSO-based probabilistic forecasts of March-May US tornado and hail activity. Geophysical Research Letters, 44(17). https://doi.org/10.1002/2017GL074781
+ 
+* Becker, E. (2014, May 5). What is the El Niño–Southern Oscillation (ENSO) in a nutshell? Climate.gov. https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell*
+Optional background
+
+* Cook, A. R., & Schaefer, J. T. (2008). The Relation of El Niño–Southern Oscillation (ENSO) to Winter Tornado Outbreaks. Monthly Weather Review, 136(8), 3121-3137. https://doi.org/10.1175/2007MWR2171.1
+
+* Lee, S.-K., P. N. DiNezio, E.-S. Chung, S.-W. Yeh, A. T. Wittenberg, and C. Wang (2014), Spring persistence, transition, and resurgence of El Niño, Geophys. Res. Lett., 41, 8578–8585, doi:10.1002/2014GL062484.
+
+* Lepore, C., Tippett, M. K., & Allen, J. T. (2017). ENSO-based probabilistic forecasts of March-May US tornado and hail activity. Geophysical Research Letters, 44(17). https://doi.org/10.1002/2017GL074781
+
+* Nouri, N., Devineni, N., Were, V. et al. Explaining the trends and variability in the United States tornado records using climate teleconnections and shifts in observational practices. Sci Rep 11, 1741 (2021). https://doi.org/10.1038/s41598-021-81143-5
