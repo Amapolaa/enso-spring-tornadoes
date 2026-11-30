@@ -84,5 +84,26 @@ My DAG shows several ways winter ENSO might be linked to spring tornado activity
 
 ## What I expected to find
 
+From my analysis, I expected a higher winter ONI values to be associated with fewer reported spring tornadoes from March through May. I tested for an association in either direction while accounting for state and month.
+
+* \(H_0\) (null): After accounting for state and month, the expected monthly tornado count *does not* change as winter ONI increases.
+* \(H_A\) (alternative): After accounting for state and month, the expected monthly tornado count change as winter ONI increases.
 
 ## Statistical model
+
+I plan to fit a negative binomial regression to estimate how expected monthly tornado counts change with ONI. The outcome is a count that can include zeros, and this model allows counts to vary more than a Poisson model allows. I’ll include state and month to account for differences in typical counts. I’ll also include a random intercept for year so observations from the same year can share a higher or lower baseline count.
+
+\[ \log(\mu_{s,m,y}) = \beta_0 + \beta_1 \mathrm{ONI}_y + \alpha_s + \gamma_m + b_y \]
+
+
+## Results
+
+
+
+## Limitations and takeaway
+
+
+
+## Questions for feedback
+
+## References
