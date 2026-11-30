@@ -1,0 +1,21 @@
+---
+title: "Blog Post draft"
+author: "Amapola"
+date: last-modified
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+# Introdiction
+
+Can winter conditions in the tropical Pacific inform spring tornado activity in Texas, Oklahoma, and Kansas?
+
+Previous research has examined the relationship between the El Niño–Southern Oscillation (ENSO) and tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). In this study, I intend to investigate this relationship specifically in Texas, Oklahoma, and Kansas. Studying historical patterns may give emergency managers and local agencies useful context for determining the optimal timing for spring preparedness communications.
+
+What is the association between winter ENSO conditions and monthly tornado counts from March through May in Texas, Oklahoma, and Kansas?
+
+Understanding how winter ENSO conditions relate to spring tornado counts could provide historical context for seasonal preparedness in Texas, Oklahoma, and Kansas. Emergency managers and local agencies could use that context when deciding whether to update preparedness materials or share reminders before tornado season. My analysis looks at patterns in monthly tornado reports, so it cannot tell us when or where an individual tornado will occur.
+
+My interest in tornadoes led me to examine how tropical Pacific conditions may influence tornado activity in the United States. NOAA's article on ENSO clarified that El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Lepore et al. (2017) used ENSO conditions to estimate the likelihood of varying tornado and hail activity in the U.S. from March through May. This study builds on that work by focusing on how winter ENSO conditions relate to monthly tornado counts in Texas, Oklahoma, and Kansas during the same spring months.

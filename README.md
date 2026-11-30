@@ -2,23 +2,33 @@
 EDS222 Final Project
 
 ## Author
-Author: [Amapola Garcia]
+
+Amapola Garcia
+
 # Purpose of this Repository
-- 
+
+This EDS 222 project explores how winter ENSO conditions are associated with reported tornado counts from March through May in texas, Oklahoma, and Kansas. The analysis pairs monthly tornado counts with the Oceanic Niño Index (ONI) for each year.
+
 ## File Structure
-```
-tree
+```text
+enso-spring-tornadoes/
+├── README.md
+├── _quarto.yml
+├── data/                 # Original data and metadata
+├── docs/                 # 
+├── output/               # 
+└── reports/
+    └── blog_draft.qmd     # Blog text, figures, and analysis
 ```
 
 ## Repository Structure
+
 > ## Data
-
-**Tornado Reports**
-* [SPC Severe Weather Database](https://www.spc.noaa.gov/wcm/#data)
-* [csv](https://www.spc.noaa.gov/wcm/data/1950-2025_all_tornadoes.csv)
-
-**ENSO Conditions**
-* [NOAA ONI](https://psl.noaa.gov/data/correlation/oni.csv)
+- Tornado reports: NOAA Storm Prediction Center’s
+  [Severe Weather Database](https://www.spc.noaa.gov/wcm/#data).
+  Download the 1950–2025 All Tornadoes CSV.
+- ENSO conditions: NOAA’s
+  [Oceanic Niño Index CSV](https://psl.noaa.gov/data/correlation/oni.csv).
 
 
 ## Data Information
