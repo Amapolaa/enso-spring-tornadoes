@@ -3,6 +3,7 @@ EDS222 Final Project
 
 ## Author
 Amapola Garcia
+
 ---
 
 ![TYPICAL FORMATION OF A POSSIBLE DEVELOPING TORNADO](https://i0.wp.com/www.bocaratontribune.com/wp-content/uploads/2026/11/fb809ad5-322a-4f36-8154-47cf706da57d.webp?w=1024&ssl=1)
