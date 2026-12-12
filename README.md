@@ -10,7 +10,19 @@
  
 *Typical formation of a possible developing tornado. Image: [Boca Raton Tribune](https://www.bocaratontribune.com/).*
 
-## About
+
+# About
+
+*Can winter conditions in the tropical Pacific provide insight into spring tornado activity in Texas, Oklahoma, and Kansas?*
+
+Texas, Oklahoma and Kansas are in the heart of "Tornado Alley," where spring tornadoes are a constant threat to life, property and infrastructure. El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) which is the pattern of tropical Pacific Ocean temperatures (Becker, 2014). 
+ 
+ENSO affects the position of the jet stream over North America in winter and spring. The jet stream controls the movement of storm systems and fronts and in turn affects the amount of warm, moist air from the Gulf of Mexico that will interact with the cold, dry air coming in from Canada which is of course vital to the formation of a tornado (Allen et al., 2015).
+
+Previous work has looked at the ENSO-tornado link in the US. Allen et al. (2015) found that La Niña is associated with more tornadoes and El Niño with fewer. Lepore et al. (2017) used ENSO to forecast March-May tornado and hail activity. In this post I look at the relationship between winter ENSO and monthly tornadoes (March-May) in Texas, Oklahoma and Kansas from 1950 to 2025.
+
+## Purpoose
+
 This repository contains a technical blog post for EDS 222 that asks whether winter conditions in the tropical Pacific can provide insight into spring tornado activity in Texas, Oklahoma, and Kansas. The analysis pairs monthly reported tornado counts from March through May (1950–2025) with the preceding winter's Oceanic Niño Index (ONI) and uses a negative binomial regression to test for an association, while accounting for state and month.
 
 ## Highlights of the Analysis
@@ -21,6 +33,7 @@ This repository contains a technical blog post for EDS 222 that asks whether win
 * Found no clear evidence of a link between winter ONI and spring tornado counts (p = 0.402), while month and state strongly shaped counts
 
 ## Data
+
 **Tornado reports**
 NOAA Storm Prediction Center's [Severe Weather Database](https://www.spc.noaa.gov/wcm/#data), *1950–2025 All Tornadoes* CSV. Each row is one reported tornado (or tornado segment) in the United States.
  
@@ -28,7 +41,16 @@ NOAA Storm Prediction Center's [Severe Weather Database](https://www.spc.noaa.go
 NOAA's [Oceanic Niño Index (ONI)](https://psl.noaa.gov/data/correlation/oni.csv), the three-month average sea surface temperature anomaly (°C) in the Niño 3.4 region of the tropical Pacific.
  
 Both datasets are read directly from their URLs in the blog post, so no download is needed to run the analysis.
-
+ 
+## Software
+This analysis was written in **R** (version 4.4.2) and rendered with **Quarto**.
+ 
+**R packages used:**
+ 
+* `tidyverse`: data cleaning, summarizing, and plotting (includes `dplyr` and `ggplot2`)
+* `lubridate`: working with dates in the ONI data
+* `MASS`: fitting the negative binomial regression (`glm.nb()`)
+ 
 ## Repository Structure
 ```text
 enso-spring-tornadoes/
