@@ -1,7 +1,9 @@
 ---
-title: "From Pacific Winters to Spring Tornadoes"
-author: "Amapola Garcia"
+title: Final Blog Project
+subtitle: Exploratory data analysis
+author: Amapola Garcia
 date: last-modified
+affiliation: Bren School of Environmental Science and Management
 format:
   html:
     toc: true
@@ -9,16 +11,40 @@ format:
 ---
 
 # Introduction
-
 *Can winter conditions in the tropical Pacific provide insight into spring tornado activity in Texas, Oklahoma, and Kansas?*
 
-El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) (Becker, 2014). Previous research has examined how ENSO relates to tornado activity in the United States (Allen et al., 2015; Lepore et al., 2017). I examined how winter ENSO conditions relate to monthly tornado counts from March through May in Texas, Oklahoma, and Kansas. These historical patterns could give emergency managers and local agencies more context for spring tornado preparedness.
+Texas, Oklahoma, and Kansas lie in the heart of 'Tornado Alley,' where springtime tornadoes constantly threaten life, property, and infrastructure. El Niño and La Niña are the warm and cool phases of the El Niño-Southern Oscillation (ENSO), a pattern of tropical Pacific Ocean temperatures (Becker, 2014). ENSO influences the jet stream's position over North America during winter and spring. The jet stream directs storm systems and fronts, and it determines how much warm, moist air from the Gulf of Mexico interacts with colder, drier air from Canada, which is critical for tornado formation (Allen et al., 2015).
 
-## What I measured
+Previous studies have examined the ENSO-tornado relationship in the US. Allen et al. (2015) found that La Niña is associated with increased tornado activity, while El Niño is linked to fewer tornadoes. Lepore et al. (2017) used ENSO to predict March–May tornado and hail activity. In this post, I analyze the relationship between winter ENSO and monthly tornado counts (March–May) in Texas, Oklahoma, and Kansas from 1950 to 2025.
 
-I used NOAA’s Storm Prediction Center records to count reported tornadoes in Texas, Oklahoma, and Kansas for March, April, and May from 1950 through 2025. The combined dataset contains 684 observations, with each observation representing a state in a specific month and year. I included months with zero reports so the analysis shows quieter months as well as active ones.
+## Why this matters
 
-I paired each spring tornado count to the (ONI) value fro the row labeled Janurary of the same year. The ONI indicates how much warmer or cooler the ocean surface was in a region of the tropical Pacific, averaged over three months. All three states and spring months in a given year share the same ONI value.
+Understanding the link between winter ENSO and spring tornado frequency can support seasonal preparedness. Emergency managers and local agencies could use this information to time preparedness messages and adjust resources before tornado season. For example, if more spring tornadoes follow La Niña winters, agencies could launch campaigns earlier and increase staffing or shelter capacity. Insurance companies and utilities may also incorporate these insights into seasonal planning. This analysis identifies patterns in monthly tornado reports but does not predict the timing or location of individual tornadoes.
+
+## Data
+
+I used two datasets:
+
+- **Tornado reports:** NOAA Storm Prediction Center, [*1950–2025 All Tornadoes*](https://www.spc.noaa.gov/wcm/#data)
+
+- **ENSO conditions:** NOAA Oceanic Niño Index, [ONI](https://psl.noaa.gov/data/correlation/oni.csv)
+
+## Tornado reports
+
+I used the NOAA Storm Prediction Center's [*1950–2025 All Tornadoes*](https://www.spc.noaa.gov/wcm/#data) dataset. The SPC builds its tornado database from NWS storm reports, which are in turn derived from NWS damage surveys, emergency managers, law enforcement and storm spotters.
+
+Data collection methods have improved over time, especially with the introduction of Doppler radar in the 1990s and more trained storm spotters. As a result, weak tornadoes in rural areas were often unreported in earlier decades (Nouri et al., 2021). Therefore, my results reflect patterns in reported tornadoes.
+
+## ENSO conditions
+
+I used NOAA's [Oceanic Niño Index (ONI)](https://psl.noaa.gov/data/correlation/oni.csv) to measure ENSO. The ONI is the three-month running average of sea surface temperature anomalies (in °C) in the Niño 3.4 region of the tropical Pacific (Barnston et al. 1997). Positive values indicate warmer-than-normal conditions, while negative values indicate cooler-than-normal conditions. ENSO is categorized into three phases: La Niña (ONI ≤ −0.5°C), neutral (ONI between −0.5°C and +0.5°C), and El Niño (ONI ≥ +0.5°C) (Becker 2014).
+
+In this file, the January value is the December-February average, so I used it to describe the winter prior to each spring. All three states and the spring months in a given year have the same ONI value.
+
+## Preparing the data
+
+I counted each tornado once per state and month, removing duplicate entries for tornadoes crossing county lines. I included state-months with zero reports to capture both quiet and active periods, and matched each spring month to the preceding winter's ONI. The final dataset contains 684 observations: 76 years × 3 months × 3 states. Each observation represents one state in one spring month of one year.
+
 
 ## A first look at the data
 
@@ -222,9 +248,6 @@ My analysis uses reported tornado counts. Changes in how tornadoes were detected
 
 After accounting for state and spring month, I found no clear evidence of a link between ONI and monthly reported tornado counts in Texas, Oklahoma, and Kansas. The estimated association was small, and the confidence interval allowed for both a decrease and an increase in counts.
 
-## Questions for feedback
-* Feedback on my graphs
-* feedback on my statistical model
 
 ## References:
 * Allen, J., Tippett, M. & Sobel, A. Influence of the El Niño/Southern Oscillation on tornado and hail frequency in the United States. Nature Geosci 8, 278–283 (2015).
@@ -240,3 +263,4 @@ Optional background
 * Lepore, C., Tippett, M. K., & Allen, J. T. (2017). ENSO-based probabilistic forecasts of March-May US tornado and hail activity. Geophysical Research Letters, 44(17). https://doi.org/10.1002/2017GL074781
 
 * Nouri, N., Devineni, N., Were, V. et al. Explaining the trends and variability in the United States tornado records using climate teleconnections and shifts in observational practices. Sci Rep 11, 1741 (2021). https://doi.org/10.1038/s41598-021-81143-5
+
