@@ -5,7 +5,9 @@
 * **Program:** [UCSB Master of Environmental Data Science](https://bren.ucsb.edu/masters-programs/master-environmental-data-science)
 * **Term:** Fall 2026
 * **Github Repository:** [ENSO Spring Tornadoes](https://github.com/Amapolaa/enso-spring-tornadoes)
- 
+
+* **Published blog website:** [Amapola's Blog post](https://amapolaa.github.io/post.html)
+
 ![Typical formation of a possible developing tornado](https://i0.wp.com/www.bocaratontribune.com/wp-content/uploads/2026/11/fb809ad5-322a-4f36-8154-47cf706da57d.webp?w=1024&ssl=1)
  
 *Typical formation of a possible developing tornado. Image: [Boca Raton Tribune](https://www.bocaratontribune.com/).*
